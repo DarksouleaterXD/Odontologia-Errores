@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes y Estadísticas</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>Reportes y Estadísticas</h2>
+
+        <h3>Filtrar por Fecha</h3>
+        <form id="formFiltro">
+            <label>Desde:</label>
+            <input type="date" name="fecha_inicio" required>
+            <label>Hasta:</label>
+            <input type="date" name="fecha_fin" required>
+            <button type="submit">Generar Reporte</button>
+        </form>
+
+        <h3>Ingresos por Tratamiento</h3>
+        <canvas id="graficoIngresos"></canvas>
+
+        <h3>Pacientes Atendidos</h3>
+        <canvas id="graficoPacientes"></canvas>
+
+        <h3>Exportar Reporte</h3>
+        <a id="btnExportar" href="exportar.php" target="_blank">
+            <button>Exportar a Excel</button>
+        </a>
+    </div>
+
+    <script>
+    const ctxIngresos = document.getElementById('graficoIngresos').getContext('2d');
+    const ctxPacientes = document.getElementById('graficoPacientes').getContext('2d');
+    const formFiltro = document.getElementById('formFiltro');
+    const btnExportar = document.getElementById('btnExportar');
+
+    formFiltro.addEventListener('submit', e => {
+        e.preventDefault();
+        const datos = new FormData(formFiltro);
+        const params = new URLSearchParams(datos).toString();
+        btnExportar.href = `exportar.php?${params}`;
+
+        fetch(`exportar.php?${params}&json=1`)
+            .then(r => r.json())
+            .then(data => {
+                const ingresosData = {
+                    labels: data.tratamientos.map(t => t.nombre_tratamiento),
+                    datasets: [{
+                        label: 'Ingresos',
+                        data: data.tratamientos.map(t => t.total),
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                    }]
+                };
+                const pacientesData = {
+                    labels: data.pacientes.map(p => p.nombre),
+                    datasets: [{
+                        label: 'Pacientes atendidos',
+                        data: data.pacientes.map(p => p.cantidad),
+                        backgroundColor: 'rgba(255, 99, 132, 0.6)'
+                    }]
+                };
+
+                if (window.graficoIngresos) window.graficoIngresos.destroy();
+                window.graficoIngresos = new Chart(ctxIngresos, {
+                    type: 'bar',
+                    data: ingresosData
+                });
+
+                if (window.graficoPacientes) window.graficoPacientes.destroy();
+                window.graficoPacientes = new Chart(ctxPacientes, {
+                    type: 'bar',
+                    data: pacientesData
+                });
+            });
+    });
+    </script>
+</body>
+</html>

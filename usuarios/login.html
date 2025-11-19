@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingreso al Sistema</title>
+    <link rel="stylesheet" href="../assets/css/usuarios.css">
+</head>
+<body>
+    <div class="container" style="max-width:400px; text-align:center;">
+        <h2>Iniciar Sesión</h2>
+        <form id="formLogin">
+            <input type="text" name="usuario" placeholder="Usuario" required>
+            <input type="password" name="password" placeholder="Contraseña" required>
+            <button type="submit">Ingresar</button>
+        </form>
+    </div>
+
+    <script>
+    document.getElementById('formLogin').addEventListener('submit', e => {
+        e.preventDefault();
+        const datos = new FormData(e.target);
+        fetch('../api/usuarios.php?action=login', { method: 'POST', body: datos })
+            .then(r => r.json())
+            .then(res => {
+                alert(res.mensaje);
+                if (res.ok) window.location.href = "../index.php";
+            });
+    });
+    </script>
+</body>
+</html>

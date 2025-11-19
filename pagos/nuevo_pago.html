@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Pago</title>
+    <link rel="stylesheet" href="../assets/css/pagos.css">
+    <script src="../assets/js/pagos.js" defer></script>
+</head>
+<body>
+    <!-- Menú lateral -->
+    <aside class="sidebar">
+        <h2>Dental System</h2>
+        <ul>
+            <li><a href="../index.php"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="../pacientes/pacientes.html"><i class="fas fa-user-injured"></i> Pacientes</a></li>
+            <li><a href="../citas/citas.html"><i class="fas fa-calendar-alt"></i> Citas</a></li>
+            <li><a href="../odontologos/odontologos.html"><i class="fas fa-user-md"></i> Odontólogos</a></li>
+            <li><a href="../tratamientos/tratamientos.html"><i class="fas fa-tooth"></i> Tratamientos</a></li>
+            <li><a href="../pagos/pagos.html"><i class="fas fa-dollar-sign"></i> Pagos</a></li>
+            <li><a href="../historiales/historiales.html"><i class="fas fa-file-medical"></i> Historias Clínicas</a></li>
+            <li><a href="../usuarios/usuarios.html"><i class="fas fa-users-cog"></i> Usuarios</a></li>
+            <li><a href="../inventario/inventario.html"><i class="fas fa-boxes"></i> Inventario</a></li>
+            <li><a href="../logout.php"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
+        </ul>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <div class="main-content">
+        <h2>Registrar Nuevo Pago</h2>
+        <form id="formPago">
+            <label>Paciente ID:</label>
+            <input type="number" name="id_paciente" required>
+
+            <label>Tratamiento ID:</label>
+            <input type="number" name="id_tratamiento" required>
+
+            <label>Fecha Pago:</label>
+            <input type="date" name="fecha_pago" required>
+
+            <label>Monto (Bs):</label>
+            <input type="number" step="0.01" name="monto" required>
+
+            <label>Método de Pago:</label>
+            <select name="metodo_pago">
+                <option value="efectivo">Efectivo</option>
+                <option value="tarjeta">Tarjeta</option>
+                <option value="transferencia">Transferencia</option>
+            </select>
+
+            <label>Estado:</label>
+            <select name="estado">
+                <option value="pagado">Pagado</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="en_cuotas">En Cuotas</option>
+            </select>
+
+            <label>N° Factura:</label>
+            <input type="text" name="numero_factura">
+
+            <button type="submit">Guardar Pago</button>
+        </form>
+        <a href="pagos.html" class="btn-volver">← Volver</a>
+    </div>
+</body>
+</html>

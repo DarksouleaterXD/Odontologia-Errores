@@ -1,0 +1,261 @@
+/* =====================
+   Estilos Globales
+   ===================== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    background-color: #f4f4f9;
+    color: #203a43;
+}
+
+/* =====================
+   Sidebar
+   ===================== */
+.sidebar, aside.sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    min-height: 100vh;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transition: all 0.3s ease;
+    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: #00e0ff;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin: 15px 0;
+}
+
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.activo,
+.sidebar ul li a.active {
+    background-color: #00e0ff;
+    color: #1e1e2f;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.sidebar ul li a i {
+    margin-right: 10px;
+    font-size: 17px;
+}
+
+.cerrar-sesion {
+    display: block;
+    text-align: center;
+    margin-top: auto;
+    background: #b22222;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.cerrar-sesion:hover {
+    background: #d93636;
+}
+
+/* =====================
+   Contenido Principal
+   ===================== */
+.main-content, .container {
+    flex: 1;
+    padding: 30px;
+    margin-left: 260px;
+}
+
+.main-content h1,
+.container h2 {
+    font-size: 28px;
+    color: #203a43;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #00e0ff;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* =====================
+   Formularios
+   ===================== */
+form {
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    max-width: 600px;
+    margin-top: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+form input:focus, form select:focus, form textarea:focus {
+    border-color: #00e0ff;
+    box-shadow: 0 0 8px rgba(0,224,255,0.3);
+}
+
+/* Botones */
+form button, .acciones button {
+    padding: 12px 20px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+form button[type="submit"], .acciones button {
+    background: #00e0ff;
+}
+
+form button[type="submit"]:hover, .acciones button:hover {
+    background: #00b8d4;
+    transform: scale(1.05);
+}
+
+form button[type="button"] {
+    background: #f44336;
+}
+
+form button[type="button"]:hover {
+    background: #d32f2f;
+    transform: scale(1.05);
+}
+
+.botones {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+/* =====================
+   Tabla de Inventario
+   ===================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+table th {
+    background-color: #00e0ff;
+    color: #fff;
+    font-weight: 600;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table tr:hover {
+    background-color: #e0f7fa;
+    transform: scale(1.01);
+}
+
+/* =====================
+   Acciones y Buscador
+   ===================== */
+.acciones {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.acciones a {
+    text-decoration: none;
+}
+
+.acciones input[type="text"] {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+.acciones input[type="text"]:focus {
+    border-color: #00e0ff;
+    box-shadow: 0 0 8px rgba(0,224,255,0.3);
+}
+
+/* =====================
+   Mensajes flotantes
+   ===================== */
+.mensaje {
+    position: fixed;
+    top: 20px;
+    right: -300px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #fff;
+    z-index: 9999;
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+.mensaje.mostrar {
+    right: 20px;
+    opacity: 1;
+}
+
+.mensaje.success { background: #00c853; }
+.mensaje.error { background: #d50000; }
+.mensaje.info { background: #00bcd4; }

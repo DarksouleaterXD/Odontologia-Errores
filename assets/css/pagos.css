@@ -1,0 +1,281 @@
+/* =====================
+   Estilos Globales
+   ===================== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    background-color: #f4f4f9;
+}
+
+/* =====================
+   Sidebar
+   ===================== */
+.sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    min-height: 100vh;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 24px;
+    letter-spacing: 1px;
+    color: #00e0ff;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin: 15px 0;
+}
+
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.sidebar ul li a i {
+    margin-right: 12px;
+    font-size: 18px;
+}
+
+.sidebar ul li a:hover {
+    background-color: #00e0ff;
+    color: #1e1e2f;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* =====================
+   Contenido Principal
+   ===================== */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    transition: all 0.3s ease;
+}
+
+.main-content h2 {
+    font-size: 28px;
+    color: #203a43;
+    margin-bottom: 25px;
+}
+
+/* =====================
+   Formularios
+   ===================== */
+form {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 600px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #203a43;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: #00e0ff;
+    box-shadow: 0 0 8px rgba(0,224,255,0.3);
+}
+
+/* Botones */
+button,
+.btn-volver {
+    display: inline-block;
+    padding: 12px 20px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    color: #fff;
+    text-decoration: none;
+}
+
+button[type="submit"],
+.btn-primario {
+    background: #00e0ff;
+}
+
+button[type="submit"]:hover,
+.btn-primario:hover {
+    background: #00b8d4;
+    transform: scale(1.05);
+}
+
+.btn-volver {
+    background: #f44336;
+}
+
+.btn-volver:hover {
+    background: #d32f2f;
+    transform: scale(1.05);
+}
+
+/* =====================
+   Tabla de Pagos y Facturas
+   ===================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+table th {
+    background-color: #00e0ff;
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table tr:hover {
+    background-color: #e0f7fa;
+    transform: scale(1.01);
+    transition: all 0.2s ease;
+}
+
+/* =====================
+   Botones de acciones
+   ===================== */
+table button {
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-right: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #fff;
+}
+
+table button:first-child {
+    background-color: #00b8d4;
+}
+
+table button:first-child:hover {
+    background-color: #0097a7;
+}
+
+table button:last-child {
+    background-color: #f44336;
+}
+
+table button:last-child:hover {
+    background-color: #d32f2f;
+}
+
+/* =====================
+   Mensajes flotantes
+   ===================== */
+.mensaje {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #00e0ff;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.4s ease;
+    z-index: 9999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.mensaje.mostrar {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.mensaje.error {
+    background: #f44336;
+}
+
+.mensaje.exito {
+    background: #4caf50;
+}
+
+.mensaje.info {
+    background: #00bcd4;
+}
+
+/* =====================
+   Responsivo
+   ===================== */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .sidebar ul {
+        display: flex;
+        gap: 15px;
+        flex-wrap: nowrap;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    form {
+        max-width: 100%;
+    }
+}

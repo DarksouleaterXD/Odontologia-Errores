@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editar Odontólogo</title>
+<link rel="stylesheet" href="../assets/css/odontologos.css">
+<link rel="stylesheet" href="../assets/css/menu.css">
+<script defer src="../assets/js/odontologos.js"></script>
+</head>
+<body>
+    <!-- Menú lateral -->
+    <aside class="sidebar">
+        <h2>Dental System</h2>
+        <ul>
+            <li><a href="../index.php"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="../pacientes/pacientes.html"><i class="fas fa-user-injured"></i> Pacientes</a></li>
+            <li><a href="../citas/citas.html"><i class="fas fa-calendar-alt"></i> Citas</a></li>
+            <li><a href="../odontologos/odontologos.html"><i class="fas fa-user-md"></i> Odontólogos</a></li>
+            <li><a href="../tratamientos/tratamientos.html"><i class="fas fa-tooth"></i> Tratamientos</a></li>
+            <li><a href="../pagos/pagos.html"><i class="fas fa-dollar-sign"></i> Pagos</a></li>
+            <li><a href="../historiales/historiales.html"><i class="fas fa-file-medical"></i> Historias Clínicas</a></li>
+            <li><a href="../usuarios/usuarios.html"><i class="fas fa-users-cog"></i> Usuarios</a></li>
+            <li><a href="../inventario/inventario.html"><i class="fas fa-boxes"></i> Inventario</a></li>
+            <li><a href="../logout.php"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
+        </ul>
+    </aside>
+
+    <!-- Contenido principal -->
+    <div class="container">
+        <h2>Editar Odontólogo</h2>
+        <form id="form-editar-odontologo">
+            <input type="hidden" name="id_odontologo" id="id_odontologo">
+            <input type="text" name="nombre_completo" id="nombre_completo" placeholder="Nombre completo" required>
+            <input type="text" name="especialidad" id="especialidad" placeholder="Especialidad">
+            <input type="text" name="telefono" id="telefono" placeholder="Teléfono">
+            <input type="email" name="correo" id="correo" placeholder="Correo electrónico">
+            <input type="text" name="horario_atencion" id="horario_atencion" placeholder="Horario de atención">
+            <label>Disponibilidad:</label>
+            <select name="disponibilidad" id="disponibilidad">
+                <option value="disponible">Disponible</option>
+                <option value="ocupado">Ocupado</option>
+            </select>
+            <button type="submit">Actualizar</button>
+            <button type="button" onclick="window.location.href='odontologos.html'">← Volver</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,277 @@
+/* =====================
+   ESTILOS GLOBALES
+   ===================== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    background-color: #f4f4f9;
+    min-height: 100vh;
+}
+
+/* =====================
+   SIDEBAR
+   ===================== */
+.sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    min-height: 100vh;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 24px;
+    letter-spacing: 1px;
+    color: #00e0ff;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    margin: 15px 0;
+}
+
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.sidebar ul li a i {
+    margin-right: 12px;
+    font-size: 18px;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.activo {
+    background-color: #00e0ff;
+    color: #1e1e2f;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* =====================
+   CONTENIDO PRINCIPAL
+   ===================== */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    transition: all 0.3s ease;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+/* =====================
+   ENCABEZADOS
+   ===================== */
+.main-content h1,
+.main-content h2,
+.container h2 {
+    font-size: 28px;
+    color: #203a43;
+    margin-bottom: 25px;
+}
+
+/* =====================
+   FORMULARIOS
+   ===================== */
+form {
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #203a43;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: #00e0ff;
+    box-shadow: 0 0 8px rgba(0,224,255,0.3);
+}
+
+/* =====================
+   BOTONES
+   ===================== */
+form button,
+.btn-volver {
+    display: inline-block;
+    padding: 12px 20px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+}
+
+form button[type="submit"],
+.acciones button {
+    background: #00e0ff;
+}
+
+form button[type="submit"]:hover,
+.acciones button:hover {
+    background: #00b8d4;
+    transform: scale(1.05);
+}
+
+form button[type="button"],
+.btn-volver {
+    background: #f44336;
+}
+
+form button[type="button"]:hover,
+.btn-volver:hover {
+    background: #d32f2f;
+    transform: scale(1.05);
+}
+
+/* =====================
+   TABLAS
+   ===================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+table th,
+table td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+table th {
+    background-color: #00e0ff;
+    color: #fff;
+    font-weight: 600;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table tr:hover {
+    background-color: #e0f7fa;
+    transform: scale(1.01);
+}
+
+/* =====================
+   ACCIONES Y BUSCADOR
+   ===================== */
+.acciones {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.acciones input[type="text"] {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+.acciones input[type="text"]:focus {
+    border-color: #00e0ff;
+    box-shadow: 0 0 8px rgba(0,224,255,0.3);
+}
+
+/* =====================
+   MENSAJES FLOTANTES
+   ===================== */
+.mensaje {
+    position: fixed;
+    bottom: 25px;
+    right: -350px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    z-index: 9999;
+    opacity: 0.95;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: all 0.5s ease;
+}
+
+.mensaje.mostrar {
+    right: 20px;
+}
+
+.mensaje.info {
+    background-color: #2196f3;
+}
+
+.mensaje.success {
+    background-color: #4caf50;
+}
+
+.mensaje.error {
+    background-color: #f44336;
+}
+
+/* =====================
+   LOGIN FORM
+   ===================== */
+.container form#formLogin {
+    max-width: 400px;
+    text-align: center;
+    margin: 80px auto;
+}
+
+.container form#formLogin input {
+    margin-bottom: 15px;
+}
+
+.container form#formLogin button {
+    width: 100%;
+}

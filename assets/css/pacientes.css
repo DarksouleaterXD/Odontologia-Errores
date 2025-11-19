@@ -1,0 +1,278 @@
+/* =====================
+   ESTILOS GENERALES
+   ===================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f9;
+    color: #203a43;
+    min-height: 100vh;
+}
+
+/* =====================
+   SIDEBAR
+   ===================== */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease;
+}
+
+.sidebar h2 {
+    text-align: center;
+    font-size: 22px;
+    color: #00e0ff;
+    margin-bottom: 25px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin: 12px 0;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    transition: background 0.3s, transform 0.2s;
+    font-weight: 500;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.activo {
+    background-color: #00e0ff;
+    color: #1e1e2f;
+    transform: translateX(5px);
+}
+
+/* =====================
+   CONTENIDO PRINCIPAL
+   ===================== */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    transition: all 0.3s ease;
+}
+
+.main-content h1 {
+    font-size: 28px;
+    color: #203a43;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* =====================
+   BOTONES Y ACCIONES
+   ===================== */
+.btn-agregar,
+.btn-volver,
+form button {
+    display: inline-block;
+    background-color: #00e0ff;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-agregar:hover,
+form button:hover {
+    background-color: #00b8d4;
+    transform: scale(1.05);
+}
+
+.btn-volver {
+    background-color: #f44336;
+    margin-top: 20px;
+}
+
+.btn-volver:hover {
+    background-color: #d32f2f;
+}
+
+/* =====================
+   FORMULARIOS
+   ===================== */
+form {
+    background: #fff;
+    padding: 30px 35px;
+    border-radius: 15px;
+    max-width: 700px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: #00e0ff;
+    box-shadow: 0 0 8px rgba(0,224,255,0.3);
+}
+
+form textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* =====================
+   TABLAS
+   ===================== */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    font-size: 15px;
+}
+
+thead {
+    background-color: #00e0ff;
+    color: #fff;
+}
+
+th, td {
+    padding: 14px 16px;
+    text-align: left;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+    background-color: #e0f7fa;
+    transition: all 0.2s ease;
+}
+
+td a, td button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    margin-right: 8px;
+    transition: transform 0.2s ease;
+}
+
+td button:hover, td a:hover {
+    transform: scale(1.2);
+}
+
+/* =====================
+   BUSCADOR
+   ===================== */
+.busqueda {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.busqueda input {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.busqueda input:focus {
+    border-color: #00e0ff;
+    box-shadow: 0 0 8px rgba(0,224,255,0.3);
+}
+
+/* =====================
+   HISTORIAL
+   ===================== */
+#historial {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* =====================
+   RESPONSIVE
+   ===================== */
+@media (max-width: 900px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .main-content {
+        padding: 25px 15px;
+    }
+
+    table, th, td {
+        font-size: 14px;
+    }
+}
+
+/* =====================
+   MENSAJES FLOTANTES
+   ===================== */
+.mensaje {
+    position: fixed;
+    top: 20px;
+    right: -350px;
+    padding: 15px 25px;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 600;
+    z-index: 9999;
+    opacity: 0.95;
+    transition: all 0.5s ease;
+}
+
+.mensaje.mostrar {
+    right: 20px;
+}
+
+.mensaje.info { background-color: #2196f3; }
+.mensaje.success { background-color: #4caf50; }
+.mensaje.error { background-color: #f44336; }

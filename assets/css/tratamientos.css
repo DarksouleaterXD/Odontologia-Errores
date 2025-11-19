@@ -1,0 +1,293 @@
+/* =====================
+   Estilos Globales
+   ===================== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    background-color: #f4f4f9;
+}
+
+/* =====================
+   Sidebar
+   ===================== */
+.sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    min-height: 100vh;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 24px;
+    color: #00e0ff;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin: 15px 0;
+}
+
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.sidebar ul li a i {
+    margin-right: 12px;
+    font-size: 18px;
+}
+
+.sidebar ul li a:hover {
+    background-color: #00e0ff;
+    color: #1e1e2f;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* =====================
+   Contenido Principal
+   ===================== */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    transition: all 0.3s ease;
+}
+
+/* Encabezado */
+.main-content header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    gap: 10px;
+}
+
+.main-content h1 {
+    font-size: 28px;
+    color: #203a43;
+}
+
+/* =====================
+   Botones y Buscador
+   ===================== */
+#buscar {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#buscar:focus {
+    border-color: #00e0ff;
+    box-shadow: 0 0 10px rgba(0,224,255,0.3);
+}
+
+.btn-agregar {
+    background: linear-gradient(135deg, #00e0ff, #009acd);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-agregar:hover {
+    background: linear-gradient(135deg, #00b8d4, #0088a3);
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0,224,255,0.3);
+}
+
+/* =====================
+   Tabla de Tratamientos
+   ===================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+table th {
+    background-color: #00e0ff;
+    color: #fff;
+    font-weight: 600;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table tr:hover {
+    background-color: #e0f7fa;
+}
+
+/* Botones de acción */
+.btn-editar, button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+    margin: 0 4px;
+    transition: transform 0.2s ease;
+}
+
+.btn-editar:hover {
+    color: #007b8f;
+    transform: scale(1.2);
+}
+
+button:hover {
+    color: #e53935;
+    transform: scale(1.2);
+}
+
+/* =====================
+   Formularios
+   ===================== */
+.form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 90vh;
+}
+
+.form-container h2 {
+    color: #203a43;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+form {
+    background: #ffffff;
+    padding: 40px 45px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(0, 224, 255, 0.15);
+    animation: fadeIn 0.6s ease;
+}
+
+form label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #1c2a39;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1.5px solid #d0d7de;
+    font-size: 15.5px;
+    transition: all 0.25s ease;
+    background: #f9fbfd;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: #00c8ff;
+    box-shadow: 0 0 12px rgba(0, 224, 255, 0.35);
+    background: #ffffff;
+    transform: scale(1.01);
+}
+
+/* Botones del formulario */
+form button {
+    padding: 13px 26px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.35s ease;
+    color: #fff;
+    font-size: 16px;
+    letter-spacing: 0.4px;
+}
+
+form button[type="submit"] {
+    background: linear-gradient(135deg, #00e0ff, #0088a3);
+}
+
+form button[type="submit"]:hover {
+    background: linear-gradient(135deg, #00c8ff, #007b8f);
+    transform: translateY(-2px) scale(1.05);
+}
+
+/* Botón volver */
+.btn-volver {
+    display: inline-block;
+    margin-top: 20px;
+    color: #00bcd4;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.btn-volver:hover {
+    color: #007b8f;
+}
+
+/* =====================
+   Mensajes flotantes
+   ===================== */
+.mensaje {
+    position: fixed;
+    top: 20px;
+    right: -300px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    opacity: 0;
+    transition: all 0.5s ease;
+    z-index: 1000;
+}
+
+.mensaje.mostrar {
+    right: 20px;
+    opacity: 1;
+}
+
+.mensaje.info { background: #00bcd4; }
+.mensaje.exito { background: #4caf50; }
+.mensaje.error { background: #f44336; }
+
+/* Animación */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
